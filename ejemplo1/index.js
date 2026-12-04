@@ -2,8 +2,8 @@ const express = require('express'); //Importa el módulo express
 const app = express(); //Crea una instancia de la aplicación Express.
 const port = 3000; //Define el número de puerto en el que el servidor va a escuchar conexiones.
 const cors = require('cors');
-const rutaProductos = require("./routes/productosRutas");
-const rutaMaquina = require("./routes/maquinasRutas");
+const rutaProductos = require("./Routes/productosRutas");
+const rutaMaquina = require("./Routes/maquinasRutas");
 
 app.listen(port, () => {
     console.log(`Servidor escuchando en http://localhost:${port}`);
