@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: apis2627
+    runtime: node
+    repo: https://github.com/jonfuentes212/api2627
+    rootdir: ejemplo1
+
+    buildCommnad: npm install
+    startCommand: npm start
+
+
+    envVars:
+      -key: NODE_ENV
+      value: production
