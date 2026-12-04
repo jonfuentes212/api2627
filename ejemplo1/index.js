@@ -13,4 +13,4 @@ app.use(express.json()); // Este middleware le dice a Express que debe interpret
 app.use(cors());
 
 app.use("/productos", rutaProductos);
-app.use("/maquina", rutaMaquina);
+app.use("/maquina", rutaMaquia);
