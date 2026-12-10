@@ -39,27 +39,27 @@
           "precio": "1.20 EUR",
           "stock_actual": "12",
           "stock_maximo": "20"
+          }
+        },
+        {
+          "Producto": {
+            "codigo": "P-102",
+            "nombre": "Refresco de cola 330 ml",
+            "categoria": "bebidas",
+            "precio": "1.80 EUR",
+            "stock_actual": "3",
+            "stock_maximo": "15"
+          }
+        },
+        {
+          "Producto": {
+            "codigo": "P-201",
+            "nombre": "Barrita de chocolate",
+            "categoria": "snacks",
+            "precio": "1.50 EUR",
+            "stock_actual": "0",
+            "stock_maximo": "25"
+          }
         }
-    },
-      {
-      "Producto": {
-        "codigo": "P-102",
-        "nombre": "Refresco de cola 330 ml",
-        "categoria": "bebidas",
-        "precio": "1.80 EUR",
-        "stock_actual": "3",
-        "stock_maximo": "15"
-      }
-    },
-    {
-      "Producto": {
-        "codigo": "P-201",
-        "nombre": "Barrita de chocolate",
-        "categoria": "snacks",
-        "precio": "1.50 EUR",
-        "stock_actual": "0",
-        "stock_maximo": "25"
-      }
-    }
   ]
 }
