@@ -24,11 +24,17 @@
         }
         async function mostrarPagos(pagos) {
             if(!pagos){
-                document.getElementById("pagos").innerHTML = pagos;
+                document.getElementById("pagos").innerHTML = "No hay efectivo disponible";
             }
             else{
                 let monedas  = pagos.monedas;
                 let billetes = pagos.billetes
+                for(let i=0; i < monedas.length; i++){
+                    document.getElementById("pagos").innerHTML = monedas[i];
+                    console.log(monedas[i]);
+
+                }
+
             }
         }
 

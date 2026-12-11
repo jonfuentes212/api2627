@@ -27,7 +27,15 @@ function f_pagos(req, res) {
 router.get('/monedas', f_monedas);
 function f_monedas(req, res) {
     if(maquina.Configuracion.Pago.efectivo.habilitado) {
-        res.status(200).json({"Monedas aceptadas": maquina.Configuracion.Pago.monedas_aceptadas});
+        res.status(200).json({"Monedas aceptadas": maquina.Configuracion.Pago.monedas});
+    }else{
+        res.status(200).json({"Mensaje": "Efectivo desabilitado"});
+    }
+}
+router.get('/billetes', f_monedas);
+function f_monedas(req, res) {
+    if(maquina.Configuracion.Pago.efectivo.habilitado) {
+        res.status(200).json({"Monedas aceptadas": maquina.Configuracion.Pago.billetes});
     }else{
         res.status(200).json({"Mensaje": "Efectivo desabilitado"});
     }
