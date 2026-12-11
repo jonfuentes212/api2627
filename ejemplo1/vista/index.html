@@ -8,20 +8,36 @@
         async function init() {
 
             const nombre = await obtenerNombre();
-
-            console.log(nombre);
-
+            mostrarNombre(nombre.nombre);
+            const pagos = obtenerPagos();
+            mostrarPagos(pagos);
         }
         async function obtenerNombre() {
             const response = await fetch(
                 "https://api2627.onrender.com/maquina/nombre"
             );
 
-
-
             return await response.json();
         }
+        async function mostrarNombre(nombre) {
+            document.getElementById("nombre").innerHTML = nombre;
+        }
+        async function mostrarPagos(pagos) {
+            if(!pagos){
+                document.getElementById("pagos").innerHTML = pagos;
+            }
+            else{
+                let monedas  = pagos.monedas;
+                let billetes = pagos.billetes
+            }
+        }
 
+        async function obtenerPagos(nombre) {
+            const response = await fetch(
+                "https://api2627.onrender.com/maquina/pagos"
+            );
+            return await response.json();
+        }
 
 
 
@@ -30,6 +46,7 @@
 </head>
 <body>
 <h3 id="nombre"></h3>
+<div id="pagos"></div>
 <div id="productos"></div>
 </body>
 </html>

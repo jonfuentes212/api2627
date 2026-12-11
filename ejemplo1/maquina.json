@@ -7,7 +7,7 @@
     "Ultima_actualizacion": "2026-11-26T13:02:00Z",
     "Pago": {
       "efectivo": {
-        "habilitado": false
+        "habilitado": true
       },
       "tarjeta": {
         "habilitado": false
@@ -15,7 +15,7 @@
       "contacless": {
         "habilitado": true
       },
-      "monedas_aceptadas": [
+      "monedas": [
         0.05,
         0.10,
         0.20,
@@ -23,7 +23,7 @@
         1.00,
         2.00
       ],
-      "billetes_aceptados": [
+      "billetes": [
         5,
         10,
         20
