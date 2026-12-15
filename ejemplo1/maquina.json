@@ -7,27 +7,27 @@
     "Ultima_actualizacion": "2026-11-26T13:02:00Z",
     "Pago": {
       "efectivo": {
-        "habilitado": true
+        "habilitado": true,
+        "monedas": [
+          0.05,
+          0.10,
+          0.20,
+          0.50,
+          1.00,
+          2.00
+        ],
+        "billetes": [
+          5,
+          10,
+          20
+        ]
       },
       "tarjeta": {
         "habilitado": false
       },
       "contacless": {
         "habilitado": true
-      },
-      "monedas": [
-        0.05,
-        0.10,
-        0.20,
-        0.50,
-        1.00,
-        2.00
-      ],
-      "billetes": [
-        5,
-        10,
-        20
-      ]
+      }
     }
   },
   "Inventario": [
