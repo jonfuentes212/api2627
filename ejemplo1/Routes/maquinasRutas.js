@@ -32,10 +32,10 @@ function f_monedas(req, res) {
         res.status(200).json({"Mensaje": "Efectivo desabilitado"});
     }
 }
-router.get('/billetes', f_monedas);
-function f_monedas(req, res) {
+router.get('/billetes', f_billetes);
+function f_billetes(req, res) {
     if(maquina.Configuracion.Pago.efectivo.habilitado) {
-        res.status(200).json({"Monedas aceptadas": maquina.Configuracion.Pago.efectivo.billetes});
+        res.status(200).json({"Billetes aceptados": maquina.Configuracion.Pago.efectivo.billetes});
     }else{
         res.status(200).json({"Mensaje": "Efectivo desabilitado"});
     }
