@@ -16,7 +16,7 @@
             await mostrarPagos(pagos);
 
             const inventario = await obtenerInvetario();
-            await mostrarInventario(inventario);
+            await mostrarInventario(inventario.Inventario);
         }
 
         async function obtenerNombre() {
@@ -99,14 +99,14 @@
         }
         async function mostrarInventario(inventario) {
             const divProductos = document.getElementById("productos");
-            for (let i = 0; i < inventario.Inventario.length; i++) {
-                divProductos.innerHTML += "<h3>" + inventario.Inventario[i].Producto.nombre + "</h3>";
+            for (let i = 0; i < inventario.length; i++) {
+                divProductos.innerHTML += "<h3>" + inventario[i].Producto.nombre + "</h3>";
                 divProductos.innerHTML += "<ul>";
-                divProductos.innerHTML += "<li>" + inventario.Inventario[i].Producto.codigo + "</li>";
-                divProductos.innerHTML += "<li>" + inventario.Inventario[i].Producto.categoria + "</li>";
-                divProductos.innerHTML += "<li>" + inventario.Inventario[i].Producto.precio + "</li>";
-                divProductos.innerHTML += "<li>" + inventario.Inventario[i].Producto.stock_actual + "</li>";
-                divProductos.innerHTML += "<li>" + inventario.Inventario[i].Producto.stock_maximo + "</li>";
+                divProductos.innerHTML += "<li>" + inventario[i].Producto.codigo + "</li>";
+                divProductos.innerHTML += "<li>" + inventario[i].Producto.categoria + "</li>";
+                divProductos.innerHTML += "<li>" + inventario[i].Producto.precio + "</li>";
+                divProductos.innerHTML += "<li>" + inventario[i].Producto.stock_actual + "</li>";
+                divProductos.innerHTML += "<li>" + inventario[i].Producto.stock_maximo + "</li>";
                 divProductos.innerHTML += "</ul>";
             }
         }
