@@ -25,7 +25,7 @@
       "tarjeta": {
         "habilitado": false
       },
-      "contacless": {
+      "contactless": {
         "habilitado": true
       }
     }
