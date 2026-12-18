@@ -134,6 +134,19 @@
 
             return await response.json();
         }
+        async function nuevoProducto(producto) {
+            const response = await fetch(
+                "https://api2627.onrender.com/maquina/inventario/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({producto})
+                }
+            );
+
+            return await response.json();
+        }
 
     </script>
 </head>
@@ -157,6 +170,6 @@
         <form action=""><input type="checkbox" id="enablecontactless"></form>
 </div>
 <div id="productos"></div>
-
+<form action=""><input type="submit" id="añadir"></form>
 </body>
 </html>
