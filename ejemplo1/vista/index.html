@@ -3,218 +3,326 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Máquina</title>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", init);
-        document.getElementById("formProducto").addEventListener("submit", async function(event) {
-
-            event.preventDefault();
-            const producto = {
-                codigo: document.getElementById("codigo").value,
-                nombre: document.getElementById("nombres").value,
-                categoria: document.getElementById("categoria").value,
-                precio: document.getElementById("precio").value,
-                stock_actual: document.getElementById("stock_actual").value,
-                stock_maximo: document.getElementById("stock_maximo").value
-            };
-            const respuesta = await nuevoProducto(producto);
-        })
-
-        async function init() {
-            const nombre = await obtenerNombre();
-            mostrarNombre(nombre.nombre);
-
-            const pagos = await obtenerPagos();
-            await mostrarPagos(pagos);
-
-            const inventario = await obtenerInvetario();
-            await mostrarInventario(inventario.Inventario);
-
-
-            document.getElementById("enableefectivo").addEventListener("change", async () => {
-                await habilitardesabilitar("efectivo",document.getElementById("enableefectivo").checked);
-            });
-            document.getElementById("enabletarjeta").addEventListener("change", async () => {
-                await habilitardesabilitar("efectivo",document.getElementById("enabletarjeta").checked);
-            });
-            document.getElementById("enablecontactless").addEventListener("change", async () => {
-                await habilitardesabilitar("efectivo",document.getElementById("enablecontactless").checked);
-            })
-        }
-
-        async function obtenerNombre() {
-            const response = await fetch(
-                "https://api2627.onrender.com/maquina/nombre"
-            );
-
-            return await response.json();
-        }
-
-        function mostrarNombre(nombre) {
-            document.getElementById("nombre").innerHTML = nombre;
-        }
-
-        async function obtenerPagos() {
-            const response = await fetch(
-                "https://api2627.onrender.com/maquina/pagos"
-            );
-
-            return await response.json();
-        }
-
-        async function mostrarPagos(pagos) {
-
-            const divPagos = document.getElementById("pagos");
-
-            divPagos.innerHTML = "";
-
-            if (!pagos.Pagos.efectivo) {
-                divPagos.innerHTML = "No hay efectivo disponible";
-            }
-            else {
-
-                // Obtener monedas
-                const responseMonedas = await fetch(
-                    "https://api2627.onrender.com/maquina/monedas"
-                );
-
-                const datosMonedas = await responseMonedas.json();
-
-                // Obtener billetes
-                const responseBilletes = await fetch(
-                    "https://api2627.onrender.com/maquina/billetes"
-                );
-
-                const datosBilletes = await responseBilletes.json();
-
-                // Mostrar monedas
-                divPagos.innerHTML += "<h4>Monedas aceptadas</h4>";
-
-                divPagos.innerHTML += "<ul>";
-
-                let monedas = datosMonedas["Monedas aceptadas"];
-
-                for (let i = 0; i < monedas.length; i++) {
-                    divPagos.innerHTML += "<li>" + monedas[i] + " €</li>";
-                }
-
-                divPagos.innerHTML += "</ul>";
-
-                divPagos.innerHTML += "<h4>Billetes aceptados</h4>";
-
-                divPagos.innerHTML += "<ul>";
-
-                let billetes = datosBilletes["Billetes aceptados"];
-
-                for (let i = 0; i < billetes.length; i++) {
-                    divPagos.innerHTML += "<li>" + billetes[i] + " €</li>";
-                }
-
-                divPagos.innerHTML += "</ul>";
-            }
-        }
-        async function obtenerInvetario() {
-            const response = await fetch(
-                "https://api2627.onrender.com/maquina/inventario"
-            );
-
-            return await response.json();
-        }
-        async function mostrarInventario(inventario) {
-            const divProductos = document.getElementById("productos");
-            for (let i = 0; i < inventario.length; i++) {
-                divProductos.innerHTML += "<h3>" + inventario[i].Producto.nombre + "</h3>";
-                divProductos.innerHTML += "<ul>";
-                divProductos.innerHTML += "<li>" + inventario[i].Producto.codigo + "</li>";
-                divProductos.innerHTML += "<li>" + inventario[i].Producto.categoria + "</li>";
-                divProductos.innerHTML += "<li>" + inventario[i].Producto.precio + "</li>";
-                divProductos.innerHTML += "<li>" + inventario[i].Producto.stock_actual + "</li>";
-                divProductos.innerHTML += "<li>" + inventario[i].Producto.stock_maximo + "</li>";
-                divProductos.innerHTML += "</ul>";
-            }
-        }
-        async function habilitardesabilitar(modo,habilitado) {
-            const response = await fetch(
-                "https://api2627.onrender.com/maquina/pagos/"+ modo, {
-                    method: "PATCH",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({"habilitado": habilitado})
-                }
-            );
-
-            return await response.json();
-        }
-        async function nuevoProducto(producto) {
-
-            const response = await fetch(
-                "https://api2627.onrender.com/maquina/inventario/",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        "Producto": producto
-                    })
-                }
-            );
-
-            return await response.json();
-        }
-
-    </script>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 
 <body>
 
-<h3 id="nombre"></h3>
+<h1 id="nombre"></h1>
 
-<div id="pagos"></div>
-<div id="efectivo">
-    <h3 id="habefectivo">Efectivo</h3>
-        <form action=""><input type="checkbox" id="enableefectivo"></form>
+<!-- TARJETA DE MÉTODOS DE PAGO -->
+<div class="tarjeta-pagos">
+
+    <h2>Métodos de pago</h2>
+
+    <div class="metodos">
+
+        <div class="metodo">
+            <h3>Efectivo</h3>
+            <input type="checkbox" id="enableefectivo">
+        </div>
+
+        <div class="metodo">
+            <h3>Tarjeta</h3>
+            <input type="checkbox" id="enabletarjeta">
+        </div>
+
+        <div class="metodo">
+            <h3>Contactless</h3>
+            <input type="checkbox" id="enablecontactless">
+        </div>
+
+    </div>
+
+    <div id="pagos"></div>
 
 </div>
-<div id="tarjeta">
-    <h3 id="habtarjeta">Tarjeta</h3>
-    <form action=""><input type="checkbox" id="enabletarjeta"></form>
+
+<!-- CONTENEDOR PRINCIPAL -->
+<div class="contenedor-principal">
+
+    <!-- TARJETA DE INVENTARIO -->
+    <div class="tarjeta-productos">
+
+        <h2>Inventario de productos</h2>
+
+        <div id="productos"></div>
+
+    </div>
+
+    <!-- TARJETA DEL FORMULARIO -->
+    <div class="tarjeta-formulario">
+
+        <h2>Añadir nuevo producto</h2>
+
+        <form id="formProducto">
+
+            <label>Código:</label>
+            <input type="text" id="codigo" required>
+
+            <label>Nombre:</label>
+            <input type="text" id="nombres" required>
+
+            <label>Categoría:</label>
+            <input type="text" id="categoria" required>
+
+            <label>Precio:</label>
+            <input type="text" id="precio" required>
+
+            <label>Stock actual:</label>
+            <input type="number" id="stock_actual" required>
+
+            <label>Stock máximo:</label>
+            <input type="number" id="stock_maximo" required>
+
+            <button type="submit">Añadir producto</button>
+
+        </form>
+
+        <p id="resultado"></p>
+
+    </div>
+
 </div>
-<div id="contactless">
-    <h3 id="habcontactless">Contactless</h3>
-        <form action=""><input type="checkbox" id="enablecontactless"></form>
-</div>
-<div id="productos"></div>
-<h2>Añadir nuevo producto</h2>
 
-<form id="formProducto">
-    <label>Código:</label>
-    <input type="text" id="codigo" required>
-    <br><br>
 
-    <label>Nombre:</label>
-    <input type="text" id="nombres" required>
-    <br><br>
+<script>
 
-    <label>Categoría:</label>
-    <input type="text" id="categoria" required>
-    <br><br>
+    document.addEventListener("DOMContentLoaded", init);
 
-    <label>Precio:</label>
-    <input type="text" id="precio" required>
-    <br><br>
+    async function init() {
 
-    <label>Stock actual:</label>
-    <input type="number" id="stock_actual" required>
-    <br><br>
+        // Obtener nombre de la máquina
+        const nombre = await obtenerNombre();
+        mostrarNombre(nombre.nombre);
 
-    <label>Stock máximo:</label>
-    <input type="number" id="stock_maximo" required>
-    <br><br>
+        // Obtener métodos de pago
+        const pagos = await obtenerPagos();
+        await mostrarPagos(pagos);
 
-    <button type="submit">Añadir producto</button>
-</form>
+        // Obtener inventario
+        const inventario = await obtenerInvetario();
+        mostrarInventario(inventario.Inventario);
+
+        // Activar/desactivar efectivo
+        document.getElementById("enableefectivo")
+            .addEventListener("change", async () => {
+                await habilitardesabilitar(
+                    "efectivo",
+                    document.getElementById("enableefectivo").checked
+                );
+            });
+
+        // Activar/desactivar tarjeta
+        document.getElementById("enabletarjeta")
+            .addEventListener("change", async () => {
+                await habilitardesabilitar(
+                    "tarjeta",
+                    document.getElementById("enabletarjeta").checked
+                );
+            });
+
+        // Activar/desactivar contactless
+        document.getElementById("enablecontactless")
+            .addEventListener("change", async () => {
+                await habilitardesabilitar(
+                    "contactless",
+                    document.getElementById("enablecontactless").checked
+                );
+            });
+
+        // Añadir producto
+        document.getElementById("formProducto")
+            .addEventListener("submit", async function(event) {
+
+                event.preventDefault();
+
+                const producto = {
+                    codigo: document.getElementById("codigo").value,
+                    nombre: document.getElementById("nombres").value,
+                    categoria: document.getElementById("categoria").value,
+                    precio: document.getElementById("precio").value,
+                    stock_actual: document.getElementById("stock_actual").value,
+                    stock_maximo: document.getElementById("stock_maximo").value
+                };
+
+                try {
+                    const respuesta = await nuevoProducto(producto);
+
+                    document.getElementById("resultado").textContent =
+                        respuesta.Mensaje;
+
+                    // Limpiar formulario
+                    document.getElementById("formProducto").reset();
+
+                    // Actualizar inventario
+                    const inventarioActualizado = await obtenerInvetario();
+                    mostrarInventario(inventarioActualizado.Inventario);
+
+                } catch (error) {
+                    document.getElementById("resultado").textContent =
+                        "Error al añadir el producto";
+                    console.error(error);
+                }
+
+            });
+    }
+
+
+    async function obtenerNombre() {
+        const response = await fetch(
+            "https://api2627.onrender.com/maquina/nombre"
+        );
+        return await response.json();
+    }
+
+
+    function mostrarNombre(nombre) {
+        document.getElementById("nombre").textContent = nombre;
+    }
+
+
+    async function obtenerPagos() {
+        const response = await fetch(
+            "https://api2627.onrender.com/maquina/pagos"
+        );
+        return await response.json();
+    }
+
+
+    async function mostrarPagos(pagos) {
+
+        const divPagos = document.getElementById("pagos");
+        divPagos.innerHTML = "";
+
+        // Mostrar estado inicial de los checkboxes
+        document.getElementById("enableefectivo").checked =
+            pagos.Pagos.efectivo;
+
+        document.getElementById("enabletarjeta").checked =
+            pagos.Pagos.tarjeta;
+
+        document.getElementById("enablecontactless").checked =
+            pagos.Pagos.contactless;
+
+        if (!pagos.Pagos.efectivo) {
+            divPagos.innerHTML = "<p>No hay efectivo disponible</p>";
+        }
+        else {
+
+            // Obtener monedas
+            const responseMonedas = await fetch(
+                "https://api2627.onrender.com/maquina/monedas"
+            );
+
+            const datosMonedas = await responseMonedas.json();
+
+            // Obtener billetes
+            const responseBilletes = await fetch(
+                "https://api2627.onrender.com/maquina/billetes"
+            );
+
+            const datosBilletes = await responseBilletes.json();
+
+            // Mostrar monedas
+            divPagos.innerHTML += "<h4>Monedas aceptadas</h4>";
+            divPagos.innerHTML += "<ul>";
+
+            let monedas = datosMonedas["Monedas aceptadas"];
+
+            for (let i = 0; i < monedas.length; i++) {
+                divPagos.innerHTML += "<li>" + monedas[i] + " €</li>";
+            }
+
+            divPagos.innerHTML += "</ul>";
+
+            // Mostrar billetes
+            divPagos.innerHTML += "<h4>Billetes aceptados</h4>";
+            divPagos.innerHTML += "<ul>";
+
+            let billetes = datosBilletes["Billetes aceptados"];
+
+            for (let i = 0; i < billetes.length; i++) {
+                divPagos.innerHTML += "<li>" + billetes[i] + " €</li>";
+            }
+
+            divPagos.innerHTML += "</ul>";
+        }
+    }
+
+
+    async function obtenerInvetario() {
+        const response = await fetch(
+            "https://api2627.onrender.com/maquina/inventario"
+        );
+        return await response.json();
+    }
+
+
+    function mostrarInventario(inventario) {
+
+        const divProductos = document.getElementById("productos");
+
+        divProductos.innerHTML = "";
+
+        for (let i = 0; i < inventario.length; i++) {
+
+            divProductos.innerHTML += `
+                    <div class="producto">
+                        <h3>${inventario[i].Producto.nombre}</h3>
+                        <ul>
+                            <li>Código: ${inventario[i].Producto.codigo}</li>
+                            <li>Categoría: ${inventario[i].Producto.categoria}</li>
+                            <li>Precio: ${inventario[i].Producto.precio}</li>
+                            <li>Stock actual: ${inventario[i].Producto.stock_actual}</li>
+                            <li>Stock máximo: ${inventario[i].Producto.stock_maximo}</li>
+                        </ul>
+                    </div>
+                `;
+        }
+    }
+
+
+    async function habilitardesabilitar(modo, habilitado) {
+
+        const response = await fetch(
+            "https://api2627.onrender.com/maquina/pagos/" + modo,
+            {
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    "habilitado": habilitado
+                })
+            }
+        );
+
+        return await response.json();
+    }
+
+
+    async function nuevoProducto(producto) {
+
+        const response = await fetch(
+            "https://api2627.onrender.com/maquina/inventario/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    "Producto": producto
+                })
+            }
+        );
+
+        return await response.json();
+    }
+
+</script>
+
 </body>
 </html>
